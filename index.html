@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OkuPuan | Okuma Atölyesi</title>
+    <meta name="theme-color" content="#1d4ed8">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon-192.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <div class="brand-row">
+                <div class="logo">OkuPuan</div>
+                <span id="langBadge" class="lang-pill">TR</span>
+            </div>
+            <div class="stats-bar">
+                <span id="bestScoreBadge" class="badge">En Yüksek: %0</span>
+                <span id="totalReadsBadge" class="badge">Tamamlanan: 0</span>
+            </div>
+        </header>
+
+        <section id="home" class="card">
+            <div class="home-top">
+                <div>
+                    <h1 id="homeTitle">Okuma Atölyesi</h1>
+                    <p id="homeSubtitle" class="muted">Dilini ve sınıfını seç, ayarlarını kontrol et, metne geç.</p>
+                </div>
+                <button id="toggleSettingsBtn" type="button" class="ghost-btn small">Ayarlar</button>
+            </div>
+
+            <div id="settingsPanel" class="settings-panel hidden">
+                <div class="setting-row">
+                    <label id="lblLang" for="langSelect">Dil / Language</label>
+                    <select id="langSelect">
+                        <option value="tr">Türkçe (tr-TR)</option>
+                        <option value="en">English (en-US)</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <label id="lblFont" for="fontSizeSelect">Yazı Boyutu</label>
+                    <select id="fontSizeSelect">
+                        <option value="normal">Normal</option>
+                        <option value="large" selected>Büyük</option>
+                        <option value="xlarge">Çok Büyük</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <label id="lblTolerance" for="toleranceSelect">Eşleştirme</label>
+                    <select id="toleranceSelect">
+                        <option value="strict">Tam Eşleşme</option>
+                        <option value="lenient" selected>Ek / Yazım Esnek</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <label id="lblAudio" for="saveAudioCheck">Ses kaydı dosyası oluştur</label>
+                    <input id="saveAudioCheck" type="checkbox" checked>
+                </div>
+            </div>
+
+            <div class="level-filter" aria-label="Sınıf seviyesi seçimi">
+                <button type="button" class="chip active" data-level="1. Sınıf">1. Sınıf</button>
+                <button type="button" class="chip" data-level="2. Sınıf">2. Sınıf</button>
+                <button type="button" class="chip" data-level="3. Sınıf">3. Sınıf</button>
+                <button type="button" class="chip" data-level="4. Sınıf">4. Sınıf</button>
+            </div>
+
+            <div id="textList" class="text-grid"></div>
+
+            <div class="footer-cta">
+                <span id="selectedSummary" class="muted small-text">Seçili metin hazırlanıyor...</span>
+                <button id="startButton" class="primary-btn">Okumaya Başla</button>
+            </div>
+        </section>
+
+        <section id="reading" class="card hidden">
+            <div class="reading-top">
+                <span id="activeLevelTag" class="tag">1. SINIF</span>
+                <div class="reading-meta">
+                    <span id="wordCountBadge" class="badge">0 kelime</span>
+                    <span id="timerBadge" class="timer-badge">00:00</span>
+                </div>
+            </div>
+            <h2 id="activeTitle">Ali'nin Güzel Günü</h2>
+
+            <div class="progress-wrap">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+
+            <p id="readingText" class="reading-text font-large"></p>
+
+            <div class="action-row">
+                <button id="recordButton" class="record-btn">Kaydı Başlat</button>
+                <button id="backHomeButton" type="button" class="ghost-btn">Seçim Ekranı</button>
+            </div>
+
+            <p id="recordStatus">Hazır olduğunda kaydı başlat.</p>
+            <div id="audioBox"></div>
+        </section>
+
+        <section id="result" class="card hidden">
+            <div class="reading-top">
+                <span id="resultTag" class="tag">SONUÇ</span>
+                <span id="starsBox" class="stars-box">★★★</span>
+            </div>
+            <h2 id="resultTitle">Okuma Analizi</h2>
+            <p id="scoreText" class="score-text"></p>
+            <p id="metaStats" class="meta-stats"></p>
+
+            <div class="legend">
+                <span><i class="dot ok"></i><span id="lblOk">Doğru</span></span>
+                <span><i class="dot bad"></i><span id="lblBad">Tekrar</span></span>
+            </div>
+
+            <div id="wordResults" class="reading-text font-large"></div>
+
+            <div class="action-row">
+                <button id="retryButton" class="primary-btn">Tekrar Oku</button>
+                <button id="resultHomeButton" type="button" class="ghost-btn">Metin Seç</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
